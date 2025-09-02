@@ -1,0 +1,43 @@
+<% layout('/Layouts/boilerplate') -%>
+
+  <body>
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card shadow-sm rounded">
+            <div class="card-body">
+              <h4 class="text-center mb-4">URL Shortener</h4>
+
+              <form method="post" action="/url">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="longUrl" placeholder="Enter your URL" name="longUrl" value="<%= longUrl  %>">
+                </div>
+                <br>
+                <div class="form-group text-center">
+                  <button type="submit" class="btn btn-primary btn-block">Get another Short URL</button>
+                </div>
+                <br>
+                <div class="form-group">
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="shortUrl" placeholder="Short URL"  name="shortUrl" readonly value="<%= shortUrl%> ">
+                    <div class="input-group-append">
+                      <button class="btn btn-outline-secondary" type="button" onclick="copyShortUrl()">Copy</button>
+                    </div>
+                  </div>
+                </div><br><br>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function copyShortUrl() {
+        var copyText = document.getElementById("shortUrl");
+        copyText.select();
+        document.execCommand("copy");
+      }
+    </script>
+  </body>
